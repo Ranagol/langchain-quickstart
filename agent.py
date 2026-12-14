@@ -1,4 +1,5 @@
 from langchain.agents import create_agent
+from langchain_core.tracers.langchain import wait_for_all_tracers
 
 
 # This is an ordinary Python function. It returns dummy data. This will be the tool.
@@ -27,6 +28,10 @@ result = agent.invoke(
 # Here we just print out the end result.
 for message in result["messages"]:
     message.pretty_print()
+
+# LangSmith tracing is switched on by the LANGSMITH_* settings in .env; no other code is needed.
+# Traces are sent in the background, so wait for them to finish before the script exits.
+wait_for_all_tracers()
 
 """
 ================================ Human Message =================================
