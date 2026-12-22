@@ -11,3 +11,6 @@ wheels/
 
 # Secrets
 .env
+
+# Chroma database, rebuilt by chromadb_practice.py
+RAG/chroma_db/
