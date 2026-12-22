@@ -81,6 +81,7 @@ your available tools and reasoning, do not fabricate numbers: use `null` for tha
 the limitation in `how_you_computed_counts`. If you encounter any errors please report what the error was and what the error message was.
 """
 
+# This method will run both agents, and display in terminal what is happening
 def run(name, agent_to_run, thread_id):
     """Run one agent. If it fails, return the error as its result instead of stopping the script,
     so the other agent still gets its turn. (Example: the normal agent can put the whole book into

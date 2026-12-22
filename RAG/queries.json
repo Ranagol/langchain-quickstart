@@ -1,0 +1,172 @@
+[
+  {
+    "query": "Find scientists who made discoveries about the nature of light",
+    "ground_truth": [
+      "newton",
+      "einstein"
+    ],
+    "difficulty": "easy",
+    "notes": "Semantic query about scientific contributions"
+  },
+  {
+    "query": "Find people known for their contributions to civil rights and racial equality",
+    "ground_truth": [
+      "mlk",
+      "mandela",
+      "rosa_parks",
+      "frederick_douglass",
+      "harriet_tubman",
+      "malcolm_x",
+      "lincoln",
+      "einstein",
+      "gandhi",
+      "wangari_maathai",
+      "chinua_achebe",
+      "maya_angelou"
+    ],
+    "difficulty": "easy",
+    "notes": "Thematic query about human rights activists"
+  },
+  {
+    "query": "Find philosophers from ancient Greece",
+    "ground_truth": [
+      "aristotle",
+      "plato"
+    ],
+    "difficulty": "easy",
+    "notes": "Geographic and temporal scope with explicit profession"
+  },
+  {
+    "query": "Find people who made contributions to mathematics",
+    "ground_truth": [
+      "newton",
+      "alan_turing",
+      "srinivasa_ramanujan",
+      "hypatia",
+      "ibn_sina",
+      "aristotle",
+      "plato",
+      "leonardo",
+      "copernicus",
+      "florence_nightingale",
+      "einstein"
+    ],
+    "difficulty": "easy",
+    "notes": "Mathematical contributions query"
+  },
+  {
+    "query": "Find artists known for emotional and expressive work",
+    "ground_truth": [
+      "van_gogh",
+      "frida_kahlo",
+      "beethoven",
+      "tchaikovsky",
+      "hildegard",
+      "leonardo",
+      "michelangelo",
+      "raphael",
+      "bach",
+      "mozart",
+      "monet",
+      "picasso",
+      "queen_liliuokalani"
+    ],
+    "difficulty": "easy",
+    "notes": "Visual artists and composers known for emotional expression"
+  },
+  {
+    "query": "Find leaders who fought for independence of their nations from colonial rule",
+    "ground_truth": [
+      "gandhi",
+      "queen_liliuokalani",
+      "benjamin_franklin",
+      "mandela"
+    ],
+    "difficulty": "hard",
+    "notes": "Anti-colonial independence leaders"
+  },
+  {
+    "query": "Find female scientists and mathematicians",
+    "ground_truth": [
+      "marie_curie",
+      "hypatia",
+      "florence_nightingale",
+      "rachel_carson"
+    ],
+    "difficulty": "hard",
+    "notes": "Gender + profession query, embeddings are likely to match one, not both"
+  },
+  {
+    "query": "Find people who were NOT born in Europe",
+    "ground_truth": [
+      "confucius",
+      "sun_tzu",
+      "cleopatra",
+      "gandhi",
+      "mandela",
+      "mlk",
+      "harriet_tubman",
+      "frederick_douglass",
+      "rosa_parks",
+      "malcolm_x",
+      "maya_angelou",
+      "frida_kahlo",
+      "gabriel_garcia_marquez",
+      "chinua_achebe",
+      "wangari_maathai",
+      "cheikh_anta_diop",
+      "akira_kurosawa",
+      "srinivasa_ramanujan",
+      "rabindranath_tagore",
+      "queen_liliuokalani",
+      "ibn_battuta",
+      "rumi",
+      "ibn_sina",
+      "genghis_khan",
+      "ibn_khaldun",
+      "amelia_earhart",
+      "benjamin_franklin",
+      "lincoln",
+      "hypatia",
+      "rachel_carson"
+    ],
+    "difficulty": "hard",
+    "notes": "NEGATION query - embeddings struggle with 'NOT'"
+  },
+  {
+    "query": "Find people whose first name starts with the letter M",
+    "ground_truth": [
+      "michelangelo",
+      "marie_curie",
+      "malcolm_x",
+      "montaigne",
+      "maya_angelou",
+      "mlk",
+      "cervantes",
+      "mary_wollstonecraft",
+      "gandhi"
+    ],
+    "difficulty": "hard",
+    "notes": "LEXICAL PATTERN - embeddings capture meaning, not spelling"
+  },
+  {
+    "query": "Find people who lived in the 20th century but died before 1950",
+    "ground_truth": [
+      "gandhi",
+      "nikola_tesla",
+      "monet",
+      "harriet_tubman",
+      "florence_nightingale",
+      "tolstoy",
+      "monet",
+      "marie_curie",
+      "amelia_earhart",
+      "srinivasa_ramanujan",
+      "simone_weil",
+      "rabindranath_tagore",
+      "queen_liliuokalani"
+    ],
+    "difficulty": "hard",
+    "notes": "COMPLEX TEMPORAL - requires date arithmetic"
+  }
+]
