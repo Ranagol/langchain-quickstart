@@ -121,3 +121,5 @@ def search_db(chroma_db: Chroma, question: str):
 
 
 main()
+
+

@@ -14,3 +14,6 @@ wheels/
 
 # Chroma database, rebuilt by chromadb_practice.py
 RAG/chroma_db/
+
+# Chroma database, rebuilt by terminator_rag/main.py
+terminator_rag/chroma_db/
