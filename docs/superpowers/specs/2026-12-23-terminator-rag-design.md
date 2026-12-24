@@ -12,13 +12,13 @@ one answer. It is learning material: it must be easy to read and easy to underst
 - `terminator_rag/terminator_2.txt`: about 100 sentences about the movie, one sentence per line.
 - `terminator_rag/chroma_db/`: created by the script, added to `.gitignore`.
 
-No new dependencies.
+New dependency: `langchain-community`, for `TextLoader`.
 
 ## Steps
 
 `main()` calls one helper per step:
 
-1. **Load** the txt file into a LangChain `Document`.
+1. **Load** the txt file into a LangChain `Document` with `TextLoader`.
 2. **Split** it into about 10 chunks with `RecursiveCharacterTextSplitter`. Because every sentence is
    on its own line, chunks end at the end of a sentence, and the overlap repeats whole sentences.
 3. **Embed and store** the chunks in Chroma (`openai/text-embedding-3-small`, cosine). The collection

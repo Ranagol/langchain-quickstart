@@ -6,6 +6,7 @@ import os
 
 from langchain.chat_models import init_chat_model
 from langchain_chroma import Chroma
+from langchain_community.document_loaders import TextLoader
 from langchain_core.documents import Document
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, SystemMessage
@@ -35,8 +36,8 @@ CHUNKS_PER_QUESTION = 3
 
 def main():
     # 1. Knowledge base
-    movie_document = load_movie_text()
-    chunks = split_into_chunks(movie_document)
+    movie_documents = load_movie_text()
+    chunks = split_into_chunks(movie_documents)
     chroma_db = save_chunks_to_chroma(chunks)
 
     # 2. The user's query
@@ -56,13 +57,16 @@ def main():
     wait_for_all_tracers()
 
 
-def load_movie_text() -> Document:
+def load_movie_text() -> list[Document]:
     print_step_title("1. KNOWLEDGE BASE: load, split, embed, store")
-    with open(MOVIE_TEXT_PATH, encoding="utf-8") as movie_text_file:
-        movie_text = movie_text_file.read()
-    print(f"Loaded {len(movie_text)} characters from {MOVIE_TEXT_PATH}")
-    # A Document is LangChain's box for a text plus some information about it (metadata).
-    return Document(page_content=movie_text, metadata={"source": MOVIE_TEXT_PATH})
+    # A document loader reads a source and gives back Documents. A Document is LangChain's box for
+    # a text plus some information about it (metadata). Here the metadata is the path of the file.
+    text_loader = TextLoader(MOVIE_TEXT_PATH, encoding="utf-8")
+    # load() always returns a list, because some loaders return many Documents (one per PDF page,
+    # for example). TextLoader returns one Document for the whole file.
+    movie_documents = text_loader.load()
+    print(f"Loaded {len(movie_documents[0].page_content)} characters from {MOVIE_TEXT_PATH}")
+    return movie_documents
 
 
 def print_step_title(step_title: str):
@@ -71,14 +75,14 @@ def print_step_title(step_title: str):
     print("=" * 80)
 
 
-def split_into_chunks(movie_document: Document) -> list[Document]:
+def split_into_chunks(movie_documents: list[Document]) -> list[Document]:
     # The splitter prefers to cut at line breaks. In our file every sentence is on its own line,
     # so no sentence is cut in half.
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHARACTERS_PER_CHUNK,
         chunk_overlap=OVERLAPPING,
     )
-    chunks = text_splitter.split_documents([movie_document])
+    chunks = text_splitter.split_documents(movie_documents)
     # Number the chunks, so we can recognise them later in the retrieval step.
     for chunk_number, chunk in enumerate(chunks, start=1):
         chunk.metadata["chunk_number"] = chunk_number
