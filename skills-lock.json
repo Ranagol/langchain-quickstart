@@ -1,5 +1,12 @@
 {
   "skills": {
+    "deepeval": {
+      "commit": "3b6a94b1a5e84e13b7fe40cf6a3f43b4d97524e7",
+      "computedHash": "55c8d336b5cfed32a4ea055ae3480291f52debd696db54f9df4b54db9f5d3b26",
+      "skillPath": "skills/deepeval/SKILL.md",
+      "source": "confident-ai/deepeval",
+      "sourceType": "github"
+    },
     "langchain-agent-experiments": {
       "commit": "f445b94388cb9211aa7269ad6fa6a1ab9b4ece2d",
       "computedHash": "1a3b8bf2f9f9b91fc933cf368017df814385a1b312aea7d198eb837bea4fb5d2",

@@ -53,6 +53,7 @@ SUN_TZU_POSITION = 3
 
 def main() -> None:
     # 1. The judge: the LLM that gives the scores
+    # The judge model evaluates our RAG output, and the final LLM output. It uses 4 metrics for this
     judge_model = create_judge_model()
 
     # 2. The test data: put our list of samples into the form that ragas needs.

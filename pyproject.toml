@@ -11,6 +11,7 @@ dependencies = [
     "adjusttext>=1.4.0",
     "bm25s>=0.3.17",
     "deepagents>=0.7.51",
+    "deepeval>=4.3.7",
     "faiss-cpu>=1.16.1",
     "langchain>=1.6.0",
     "langchain-chroma>=1.2.0",

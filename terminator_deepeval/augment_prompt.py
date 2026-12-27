@@ -1,0 +1,25 @@
+# The A in RAG: puts the retrieved chunks and the question into one prompt (augmentation).
+
+from langchain_core.documents import Document
+from langchain_core.messages import BaseMessage
+from langchain_core.prompts import ChatPromptTemplate
+
+# The model already knows this movie. The system message forbids it to use that knowledge, so the
+# answer really comes from our text.
+prompt_template = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "Answer the question using only the context. Answer in one or two short sentences. "
+        "If the answer is not in the context, say \"I don't know\".",
+    ),
+    ("human", "Context:\n{context}\nQuestion: {question}"),
+])
+
+
+def augment_prompt(question: str, retrieved_chunks: list[Document]) -> list[BaseMessage]:
+    context = ""
+    for retrieved_chunk in retrieved_chunks:
+        context += retrieved_chunk.page_content + "\n\n"
+
+    # Fill in the {context} and {question} placeholders. The result is a list of two messages.
+    return prompt_template.format_messages(context=context, question=question)
