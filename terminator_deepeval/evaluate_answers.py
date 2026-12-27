@@ -12,7 +12,7 @@ from deepeval.metrics import (
 from deepeval.models import OpenRouterModel
 from deepeval.test_case import LLMTestCase
 
-JUDGE_MODEL_NAME = "anthropic/claude-sonnet-5.5"
+JUDGE_MODEL_NAME = "anthropic/claude-haiku-5.5"
 PASSING_SCORE = 0.8
 
 judge_model = OpenRouterModel(model=JUDGE_MODEL_NAME)

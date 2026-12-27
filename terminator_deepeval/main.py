@@ -36,6 +36,7 @@ def main() -> None:
 
     test_cases = []
     for golden in GOLDENS:
+
         # 5. Take a question from our list
         question = golden.input
 
@@ -50,10 +51,11 @@ def main() -> None:
 
         # 9. Display the answer, and save everything for the evaluation
         print_question_and_answer(question, answer)
+        # We create from the goldens, llm answers, chunks test cases, that will be evaluated by Deepeval
         test_case = create_test_case(golden, answer, retrieved_chunks)
         test_cases.append(test_case)
 
-    # ---------- EVALUATE THE RAG ----------
+    # ---------- EVALUATE THE RAG ---------- I STOPPED HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     # 10. Score: a judge model scores every test case with four metrics
     evaluate_answers(test_cases)
@@ -63,7 +65,7 @@ def main() -> None:
     print_costs(money_before, money_after)
 
     # Not a step of the RAG: LangSmith traces are sent in the background, so wait for them.
-    wait_for_all_tracers()
+    # wait_for_all_tracers()
 
 
 main()

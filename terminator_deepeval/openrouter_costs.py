@@ -27,7 +27,10 @@ def get_money_left_after_run() -> float:
     return get_money_left()
 
 
-def print_costs(money_before: float, money_after: float) -> None:
+def print_costs(
+        money_before: float,
+        money_after: float
+) -> None:
     print("\nOPENROUTER COSTS")
     print(f"Left before the run: ${money_before:.4f}")
     print(f"Left after the run:  ${money_after:.4f}")

@@ -7,7 +7,10 @@ from langchain_core.documents import Document
 CHUNKS_PER_QUESTION = 3
 
 
-def retrieve_chunks(chroma_db: Chroma, question: str) -> list[Document]:
+def retrieve_chunks(
+        chroma_db: Chroma,
+        question: str
+) -> list[Document]:
     # Chroma turns the question into a vector too, and returns the chunks with the closest vectors.
     # The closest chunk comes first.
     return chroma_db.similarity_search(question, k=CHUNKS_PER_QUESTION)
