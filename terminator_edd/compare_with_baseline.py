@@ -14,15 +14,17 @@ def compare_with_baseline(run_name: str) -> None:
         print("\nCOMPARE: this is the first run, so it is our baseline. Nothing to compare yet.")
         return
 
-    baseline_scores = load_scores(baseline_name)
-    new_scores = load_scores(run_name)
+    baseline_results = load_question_results(baseline_name)
+    new_results = load_question_results(run_name)
 
     print(f"\nCOMPARE: {baseline_name} (baseline) -> {run_name}")
-    for question in baseline_scores:
+    for question in baseline_results:
         print(f"\n{question}")
-        for metric_name in baseline_scores[question]:
-            baseline_score = baseline_scores[question][metric_name]
-            new_score = new_scores[question][metric_name]
+        baseline_scores = baseline_results[question]["scores"]
+        new_scores = new_results[question]["scores"]
+        for metric_name in baseline_scores:
+            baseline_score = baseline_scores[metric_name]["score"]
+            new_score = new_scores[metric_name]["score"]
             verdict = judge_difference(baseline_score, new_score)
             print(f"  {metric_name:<22} {baseline_score:.2f} -> {new_score:.2f}  {verdict}")
 
@@ -34,9 +36,10 @@ def find_baseline_name() -> str:
     return oldest_scores_file.stem  # the file name without .json
 
 
-def load_scores(run_name: str) -> dict[str, dict[str, float]]:
+def load_question_results(run_name: str) -> dict[str, dict]:
     scores_file = SCORES_FOLDER / f"{run_name}.json"
-    return json.loads(scores_file.read_text(encoding="utf-8"))
+    run_results = json.loads(scores_file.read_text(encoding="utf-8"))
+    return run_results["questions"]
 
 
 def judge_difference(

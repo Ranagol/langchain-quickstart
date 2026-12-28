@@ -27,6 +27,7 @@ from langchain_core.tracers.langchain import wait_for_all_tracers
 from load_movie_text import load_movie_text
 from openrouter_costs import get_money_left, get_money_left_after_run, print_costs
 from retrieve_chunks import retrieve_chunks
+from run_settings import RUN_SETTINGS
 from save_scores import save_scores
 from split_into_chunks import split_into_chunks
 from store_in_chroma import store_in_chroma
@@ -75,8 +76,8 @@ def main() -> None:
 
     # ---------- EVALUATE THE RAG ---------- 
 
-    # 10. Score: a judge model scores every test case with four metrics.
-    # 6 test cases x 4 metrics = 24 scores. DeepEval prints them, with the reason for each score.
+    # 10. Score: a judge model scores every test case with five metrics.
+    # 5 test cases x 5 metrics = 25 scores. DeepEval prints them, with the reason for each score.
     evaluation_result = evaluate(
         test_cases=test_cases,
         metrics=metrics,
@@ -86,8 +87,8 @@ def main() -> None:
 
     # ---------- EVALUATION-DRIVEN DEVELOPMENT ----------
 
-    # 11. Save the scores of this run
-    save_scores(evaluation_result, RUN_NAME)
+    # 11. Save the settings, answers and scores of this run
+    save_scores(evaluation_result, RUN_SETTINGS, RUN_NAME)
 
     # 12. Compare: did our change make the RAG better or worse than the baseline?
     compare_with_baseline(RUN_NAME)

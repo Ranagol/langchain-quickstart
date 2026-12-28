@@ -6,16 +6,17 @@ from langchain_core.prompts import ChatPromptTemplate
 
 # The model already knows this movie. The system message forbids it to use that knowledge, so the
 # answer really comes from our text, from our RAG.
+SYSTEM_MESSAGE = (
+    "Answer the question using only the context. Answer in one or two short sentences. "
+    "If the answer is not in the context, say \"I don't know\"."
+)
+
+# Yes, the selected chunks are sent to the llm inside the HumanMessage
+HUMAN_MESSAGE = "Context:\n{context}\nQuestion: {question}"
+
 prompt_template = ChatPromptTemplate.from_messages([
-    (
-        "system",
-        (
-            "Answer the question using only the context. Answer in one or two short sentences. "
-            "If the answer is not in the context, say \"I don't know\"."
-        ),
-    ),
-    # Yes, the selected chunks are sent to the llm inside the HumanMessage
-    ("human", "Context:\n{context}\nQuestion: {question}"),
+    ("system", SYSTEM_MESSAGE),
+    ("human", HUMAN_MESSAGE),
 ])
 
 
