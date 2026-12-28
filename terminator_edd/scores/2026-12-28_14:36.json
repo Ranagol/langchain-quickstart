@@ -1,0 +1,175 @@
+{
+    "settings": {
+        "chunks_per_question": 1,
+        "characters_per_chunk": 850,
+        "overlapping_characters": 150,
+        "embedding_model": "google/gemini-embedding-2",
+        "chat_model": "anthropic/claude-sonnet-5.5",
+        "system_message": "Answer the question using only the context. Answer in one or two short sentences. If the answer is not in the context, say \"I don't know\".",
+        "human_message": "Context:\n{context}\nQuestion: {question}",
+        "judge_model": "anthropic/claude-haiku-5.5",
+        "penalize_ambiguous_claims": true,
+        "correctness_steps": [
+            "List all facts in the expected output.",
+            "Check for every fact whether the actual output contains it too. Different words are fine.",
+            "Lower the score for every missing fact, in proportion to the number of facts.",
+            "Lower the score strongly if the actual output contradicts the expected output.",
+            "Do not lower the score for extra details that do not contradict the expected output.",
+            "If the expected output is \"I don't know\", give the full score only if the actual output also says that it does not know."
+        ]
+    },
+    "average_scores": {
+        "Contextual Precision": 0.8,
+        "Contextual Recall": 0.6,
+        "Faithfulness": 0.7,
+        "Answer Relevancy": 0.77,
+        "Correctness [GEval]": 0.7
+    },
+    "questions": {
+        "Who composed the music of the movie?": {
+            "expected_answer": "I don't know.",
+            "actual_answer": "I don't know.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the only node in the retrieval contexts (rank 1) is irrelevant to the input. Its reason states that it discusses the T-800's thumbs up, the budget of about 100 million dollars, earnings of about 520 million dollars, four Oscars, and T-1000 effects by Industrial Light and Magic, and that none of this mentions who composed the music. Since no relevant nodes appear in the retrieval contexts, none are ranked above irrelevant ones, so the precision is zero."
+                },
+                "Contextual Recall": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the only sentence in the expected output, \"I don't know.\", is an admission of uncertainty rather than a factual claim, and the single node in retrieval context (1st node) contains movie facts such as the film's production cost, so nothing in it can be attributed to that sentence (sentence 1)."
+                },
+                "Faithfulness": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the only contradiction flagged is ambiguous: the retrieval context contains no information about whether the actual output knows or doesn't know an answer, so the actual output's claim about its own knowledge cannot be verified against the context and is treated as unsupported rather than a clear factual conflict."
+                },
+                "Answer Relevancy": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the actual output contains only a statement that the AI does not know who composed the movie's music, providing no information that addresses the input question about the composer, so nothing in it is relevant to the request."
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output is 'I don't know.' and the actual output is 'I don't know.' The single fact in the expected output is present in the actual output, with no contradictions or missing elements. Per the rule for 'I don't know' expected outputs, the actual output correctly states it does not know, earning a full score."
+                }
+            },
+            "retrieved_chunks": [
+                "The last thing we see of the T-800 is its hand, giving a thumbs up.\nThe movie cost about 100 million dollars, which made it the most expensive movie of its time.\nIt earned about 520 million dollars and was the most successful movie of 1991.\nThe movie won four Oscars: visual effects, makeup, sound and sound effects editing.\nThe computer effects of the T-1000 were made by the company Industrial Light and Magic."
+            ]
+        },
+        "Which vehicles does the T-1000 use during the movie?": {
+            "expected_answer": "It uses a police car, a big truck, a police helicopter and a truck full of liquid nitrogen.",
+            "actual_answer": "The context only mentions that the T-1000 uses a police car (and its computer) to find John's address. No other vehicles are mentioned.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the only retrieval context in the ranking is relevant, and it sits at rank 1, so no irrelevant nodes compete with it. Its reason notes that 'It uses the police car and its computer to find the address of John,' which directly identifies the police car as a vehicle the T-1000 uses. Great work, the top-ranked node is a perfect match for the input!"
+                },
+                "Contextual Recall": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the only sentence in the expected output, which lists a police car, a big truck, a police helicopter and a truck full of liquid nitrogen, is not supported by any node in retrieval context. Node 1 mentions only a police car and its computer locating John's address, while nothing in the retrieval context references the big truck, the helicopter, or the liquid nitrogen truck."
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found between the actual output and the retrieval context, so every claim in the response is faithfully supported by the provided information. Great work keeping the response grounded in the source material!"
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses the question about which vehicles the T-1000 uses in the movie. Great job staying fully on topic!"
+                },
+                "Correctness [GEval]": {
+                    "score": 0.2,
+                    "reason": "The expected output lists four vehicles: a police car, a big truck, a police helicopter, and a truck full of liquid nitrogen. The actual output names only the police car, so three of four facts are missing. It also states that no other vehicles are mentioned, which contradicts the expected output's claim that the T-1000 uses them. The partial match on the police car earns little credit given the missing facts and the contradiction."
+                }
+            },
+            "retrieved_chunks": [
+                "Bullets only make holes in it, and the holes close after a few seconds.\nThe T-1000 kills a police officer after it arrives and takes his appearance.\nIt uses the police car and its computer to find the address of John.\nMost people trust the T-1000, because it looks like a policeman.\nAt the beginning of the movie, John is ten years old and lives in Los Angeles.\nHe lives with his foster parents, Todd and Janelle Voight.\nJohn does not get along with them and often gets into trouble with the police.\nHe uses a small computer to steal money from a cash machine.\nThen he spends the money on video games in a shopping mall.\nBoth Terminators find John in this shopping mall.\nThe T-800 hides its shotgun in a box of roses.\nIt protects John from the bullets of the T-1000 with its own body."
+            ]
+        },
+        "How is the T-1000 destroyed?": {
+            "expected_answer": "The T-800 shoots a grenade into the T-1000, and it falls into the molten steel.",
+            "actual_answer": "The T-800 shoots a grenade into the T-1000, which then falls into the molten steel and is destroyed.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the only node in the retrieval contexts, ranked first, is relevant to the input: its reason notes that it states 'The T-800 shoots a grenade into the T-1000, and it falls into the molten steel and is destroyed,' which directly answers how the T-1000 is destroyed. With no irrelevant nodes present, every relevant node is ranked above all irrelevant ones, so the ranking is perfect. Great work by the retriever!"
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the single sentence in the expected output is fully supported by the 7th node in the retrieval context, which describes the T-800 shooting a grenade into the T-1000 and it falling into the molten steel. Great job, the retrieval captured the key event perfectly!"
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response fully grounded in the source material!"
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, and every part of the response directly addresses how the T-1000 is destroyed as asked in the input. Great work staying fully on topic!"
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output has two facts: the T-800 shoots a grenade into the T-1000, and the T-1000 falls into molten steel. The actual output contains both, using different wording. It adds that the T-1000 is destroyed, which answers the question and does not contradict the expected output, so it is not penalized. No facts are missing and there is no contradiction."
+                }
+            },
+            "retrieved_chunks": [
+                "The T-1000 follows the heroes with a police helicopter.\nAfter the helicopter crashes, it steals a truck full of liquid nitrogen.\nThe last fight takes place in a steel mill.\nThe liquid nitrogen freezes the T-1000, and the T-800 shatters it with one shot.\nThe heat of the steel mill melts the pieces, and the T-1000 becomes whole again.\nThe T-1000 damages the T-800 badly and then attacks Sarah.\nThe T-800 shoots a grenade into the T-1000, and it falls into the molten steel and is destroyed.\nJohn throws the chip and the metal arm into the molten steel too.\nThe T-800 says that one more chip must be destroyed, the one in its own head.\nIt cannot destroy itself, so Sarah lowers it into the molten steel while John cries.\nThe last thing we see of the T-800 is its hand, giving a thumbs up."
+            ]
+        },
+        "How does Sarah's opinion of the T-800 change?": {
+            "expected_answer": "At first she is terrified, because a Terminator with the same face tried to kill her in 1984. Later she thinks that it is the best father John ever had.",
+            "actual_answer": "Sarah is first terrified of the T-800 because a Terminator with the same face tried to kill her in 1984. After John explains that this one is there to help, and she sees it bond with John in the desert, she thinks it is the best father John ever had because it will never leave him.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because both nodes in the retrieval contexts are relevant to the input, and they are ranked in the correct order: the first node explains Sarah's initial fear of the T-800 after it tried to kill her in 1984, and the second node, ranked below it, shows her later view that the machine is the best father John ever had because it will never leave him. Since no irrelevant nodes appear above relevant ones, the ranking is fully precise."
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because every sentence in the expected output is fully supported by the retrieval context: the terrified reaction and the 1984 Terminator reference are backed by node 5, and the view of the machine as John's best father is directly supported by node 12. Great work, everything lines up perfectly!"
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found, meaning the actual output aligns fully with the retrieval context. Nicely done, everything checks out!"
+                },
+                "Answer Relevancy": {
+                    "score": 0.8333333333333334,
+                    "reason": "The score is 0.83 because the response mostly addresses how Sarah's opinion of the T-800 changes, but it includes a statement about the T-800's future behavior toward John, which does not describe Sarah's opinion or any change in it and therefore lowers relevancy from a perfect score."
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output has two facts: Sarah is initially terrified because a Terminator with the same face tried to kill her in 1984, and later she thinks it is the best father John ever had. The actual output contains both facts, with the same reasoning for initial terror and the same 'best father' conclusion. The extra details (John's explanation, the desert bonding, the 'never leave him' remark) do not contradict the expected output and are permitted. No contradictions were found."
+                }
+            },
+            "retrieved_chunks": [
+                "The doctors think she is insane, because she talks about machines from the future.\nSarah trains in her room every day to stay strong.\nShe escapes from her room by opening the lock with a paper clip.\nDuring the escape she sees the T-800 and is terrified.\nShe is afraid because a Terminator with the same face tried to kill her in 1984.\nJohn explains to her that this Terminator is here to help.\nThe T-1000 walks through the metal bars of a hospital door like water.\nSarah, John and the T-800 escape from the hospital in a car.\nThey drive to the desert, where Sarah has an old friend called Enrique.\nSarah has hidden many weapons under the ground there.\nIn the desert, Sarah watches how John and the T-800 become friends.\nShe thinks that the machine is the best father John ever had, because it will never leave him."
+            ]
+        },
+        "Where do the chip and the metal arm come from, and what happens to them?": {
+            "expected_answer": "They come from the first Terminator, which was destroyed in 1984. The heroes steal them from the Cyberdyne building, and John throws them into the molten steel.",
+            "actual_answer": "The chip and metal arm come from the first Terminator, which was destroyed in 1984. John, Sarah, and the T-800 steal them from the Cyberdyne building, and Dyson then blows up the building with explosives.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the only node in the retrieval contexts, ranked first, is relevant to the input: its reason notes that 'These parts come from the first Terminator, which was destroyed in 1984,' directly answering where the chip and metal arm come from. Great work, every relevant node is ranked above the irrelevant ones, which here means there are none to demote!"
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because every sentence in the expected output is fully attributable to the node(s) in retrieval context: the first sentence about the parts coming from the first Terminator destroyed in 1984 is directly supported by the 1st node, and the second sentence about the heroes stealing the items from the Cyberdyne building is supported by the 1st node's account of the heroes breaking into Cyberdyne at night."
+                },
+                "Faithfulness": {
+                    "score": 0.5,
+                    "reason": "The score is 0.50 because the actual output makes claims that conflict with the retrieval context: it wrongly includes Sarah in the group that broke into the Cyberdyne building and stole the chip and metal arm, when the context names only Dyson, John, and the T-800 and says Sarah had instead attacked Dyson at his home earlier. It also presents the origin of the stolen chip and metal arm as the first Terminator, which the context never states, making that part ambiguous and unsupported."
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses the question about where the chip and metal arm come from and what happens to them. Great job staying fully on topic!"
+                },
+                "Correctness [GEval]": {
+                    "score": 0.3,
+                    "reason": "The actual output correctly includes three of the four expected facts: the chip and arm come from the first Terminator, it was destroyed in 1984, and the heroes steal them from the Cyberdyne building. However, it omits the key fact that John throws them into molten steel. Instead, it states that Dyson blows up the building with explosives, which contradicts the expected fate of the chip and arm. The contradiction about what happens to them warrants a strong deduction."
+                }
+            },
+            "retrieved_chunks": [
+                "These parts come from the first Terminator, which was destroyed in 1984.\nSarah attacks Dyson in his home and wounds him, but she cannot kill him.\nJohn and the T-800 arrive and tell Dyson the truth about the future.\nThe T-800 cuts the skin off its own arm to prove that it is a machine.\nDyson is shocked and agrees to help them destroy his work.\nTogether they break into the Cyberdyne building at night.\nThey steal the chip and the metal arm, and they prepare explosives.\nThe police surround the building and shoot Dyson.\nThe dying Dyson holds the detonator until the police leave, and then the building explodes.\nThe T-800 fires at the police cars with a minigun, but it does not kill anyone.\nThe T-1000 follows the heroes with a police helicopter.\nAfter the helicopter crashes, it steals a truck full of liquid nitrogen."
+            ]
+        }
+    }
+}

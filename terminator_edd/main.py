@@ -3,15 +3,15 @@
 # One EDD round:
 #   A. Run this file. The first run saves the scores of the unchanged RAG: this is our baseline.
 #   B. Find the lowest score that is a real problem, and read the judge's reason.
-#   C. Change ONE thing in the RAG, for example CHUNKS_PER_QUESTION in retrieve_chunks.py.
+#   C. Change ONE thing in the RAG, for example CHUNKS_PER_QUESTION in run_settings.py.
 #   D. Run this file again.
 #   E. Read the comparison. Better: keep the change. Worse: undo it.
 #
-# Steps 1-10 and 13 are the same as in terminator_single_turn. Steps 11 and 12 are new.
+# Compared with terminator_single_turn, steps 12 and 13 are new. In step 10, the correctness metric is new.
 #
 # Run it from the project folder with:  uv run --env-file .env terminator_edd/main.py
 #
-# main() shows all 13 steps. To see the details of a step, open the file that its function comes from.
+# main() shows all 14 steps. To see the details of a step, open the file that its function comes from.
 
 from datetime import datetime
 
@@ -20,7 +20,7 @@ from compare_with_baseline import compare_with_baseline
 from create_test_case import create_test_case, print_question_and_answer
 from deepeval import evaluate
 from deepeval.evaluate import DisplayConfig
-from evaluation_metrics import metrics
+from evaluation_metrics import create_metrics
 from generate_answer import generate_answer
 from goldens import GOLDENS
 from langchain_core.tracers.langchain import wait_for_all_tracers
@@ -76,7 +76,10 @@ def main() -> None:
 
     # ---------- EVALUATE THE RAG ---------- 
 
-    # 10. Score: a judge model scores every test case with five metrics.
+    # 10. Create the metrics: what do we want to measure?
+    metrics = create_metrics()
+
+    # 11. Score: a judge model scores every test case with five metrics.
     # 5 test cases x 5 metrics = 25 scores. DeepEval prints them, with the reason for each score.
     evaluation_result = evaluate(
         test_cases=test_cases,
@@ -87,13 +90,13 @@ def main() -> None:
 
     # ---------- EVALUATION-DRIVEN DEVELOPMENT ----------
 
-    # 11. Save the settings, answers and scores of this run
+    # 12. Save the settings, answers and scores of this run
     save_scores(evaluation_result, RUN_SETTINGS, RUN_NAME)
 
-    # 12. Compare: did our change make the RAG better or worse than the baseline?
+    # 13. Compare: did our change make the RAG better or worse than the baseline?
     compare_with_baseline(RUN_NAME)
 
-    # 13. Check the money again, and show what this run cost
+    # 14. Check the money again, and show what this run cost
     money_after = get_money_left_after_run()
     print_costs(money_before, money_after)
 

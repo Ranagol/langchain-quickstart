@@ -2,9 +2,7 @@
 
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-CHARACTERS_PER_CHUNK = 850
-OVERLAPPING_CHARACTERS = 150  # the end of one chunk is repeated at the start of the next one
+from run_settings import CHARACTERS_PER_CHUNK, OVERLAPPING_CHARACTERS
 
 
 def split_into_chunks(movie_documents: list[Document]) -> list[Document]:

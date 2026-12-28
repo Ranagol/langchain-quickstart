@@ -1,0 +1,185 @@
+{
+    "settings": {
+        "chunks_per_question": 3,
+        "characters_per_chunk": 850,
+        "overlapping_characters": 150,
+        "embedding_model": "google/gemini-embedding-2",
+        "chat_model": "anthropic/claude-sonnet-5.5",
+        "system_message": "Answer the question using only the context. Answer in one or two short sentences. If the answer is not in the context, say \"I don't know\".",
+        "human_message": "Context:\n{context}\nQuestion: {question}",
+        "judge_model": "anthropic/claude-haiku-5.5",
+        "penalize_ambiguous_claims": true,
+        "correctness_steps": [
+            "List all facts in the expected output.",
+            "Check for every fact whether the actual output contains it too. Different words are fine.",
+            "Lower the score for every missing fact, in proportion to the number of facts.",
+            "Lower the score strongly if the actual output contradicts the expected output.",
+            "Do not lower the score for extra details that do not contradict the expected output.",
+            "If the expected output is \"I don't know\", give the full score only if the actual output also says that it does not know."
+        ]
+    },
+    "average_scores": {
+        "Contextual Precision": 0.8,
+        "Contextual Recall": 0.8,
+        "Faithfulness": 0.8,
+        "Answer Relevancy": 0.8,
+        "Correctness [GEval]": 1.0
+    },
+    "questions": {
+        "Who composed the music of the movie?": {
+            "expected_answer": "I don't know.",
+            "actual_answer": "I don't know.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because none of the retrieval contexts are relevant to the question of who composed the music. The first node in the retrieval contexts is irrelevant because it is described as saying nothing about the composer, only covering \"the T-800's thumbs up, the movie's budget, box office earnings, Oscars, and visual effects\". The second node in the retrieval contexts is irrelevant because it \"does not mention any composer or music\", covering only the director, writer, cast and plot. The third node in the retrieval contexts is irrelevant because it \"contains no information about the movie's music or composer\". Since every node is irrelevant, there are no relevant nodes ranked above irrelevant ones, so precision is zero."
+                },
+                "Contextual Recall": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the expected output's only sentence, 'I don't know.' (sentence 1), cannot be attributed to any node in retrieval context; the 1st, 2nd, and 3rd node(s) in retrieval context contain only factual information about Terminator 2 and nothing that supports a refusal statement."
+                },
+                "Faithfulness": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the actual output makes a claim about whether it knows the answer, and the retrieval context contains no information about that. The only contradiction noted is ambiguous: the context covers only facts about Terminator 2: Judgment Day, so the output's statement cannot be verified against it and is therefore unfaithful to the retrieval context."
+                },
+                "Answer Relevancy": {
+                    "score": 0.0,
+                    "reason": "The score is 0.00 because the only statement in the actual output is a non-answer ('I don't know') that does not identify the composer of the movie's music, so it fails to address the input question at all."
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output is 'I don't know.' The actual output also states 'I don't know.' per the rule for expected 'I don't know' outputs, the actual output explicitly admits lack of knowledge, matching the expected output fully with no missing facts or contradictions."
+                }
+            },
+            "retrieved_chunks": [
+                "The last thing we see of the T-800 is its hand, giving a thumbs up.\nThe movie cost about 100 million dollars, which made it the most expensive movie of its time.\nIt earned about 520 million dollars and was the most successful movie of 1991.\nThe movie won four Oscars: visual effects, makeup, sound and sound effects editing.\nThe computer effects of the T-1000 were made by the company Industrial Light and Magic.",
+                "Terminator 2: Judgment Day is a science fiction action movie from 1991.\nIt was directed by James Cameron.\nJames Cameron wrote the script together with William Wisher.\nThe movie is the sequel to The Terminator from 1984.\nArnold Schwarzenegger plays the T-800, a machine that looks like a human.\nLinda Hamilton plays Sarah Connor, the mother of John Connor.\nEdward Furlong plays the young John Connor, and it was his first movie role.\nRobert Patrick plays the T-1000, the villain of the movie.\nJoe Morton plays Miles Dyson, a computer engineer.\nEarl Boen plays Dr. Silberman, the psychiatrist of Sarah.\nSkynet is an artificial intelligence that was built to control the defense of the United States.\nSkynet becomes self-aware, and the humans panic and try to switch it off.\nSkynet defends itself by starting a nuclear war.",
+                "Bullets only make holes in it, and the holes close after a few seconds.\nThe T-1000 kills a police officer after it arrives and takes his appearance.\nIt uses the police car and its computer to find the address of John.\nMost people trust the T-1000, because it looks like a policeman.\nAt the beginning of the movie, John is ten years old and lives in Los Angeles.\nHe lives with his foster parents, Todd and Janelle Voight.\nJohn does not get along with them and often gets into trouble with the police.\nHe uses a small computer to steal money from a cash machine.\nThen he spends the money on video games in a shopping mall.\nBoth Terminators find John in this shopping mall.\nThe T-800 hides its shotgun in a box of roses.\nIt protects John from the bullets of the T-1000 with its own body."
+            ]
+        },
+        "Where do the chip and the metal arm come from, and what happens to them?": {
+            "expected_answer": "They come from the first Terminator, which was destroyed in 1984. The heroes steal them from the Cyberdyne building, and John throws them into the molten steel.",
+            "actual_answer": "They come from the first Terminator, which was destroyed in 1984, and Dyson's work is based on them. The heroes steal them from Cyberdyne, and John later throws them into the molten steel at the steel mill to destroy them.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because every node in the retrieval contexts that is relevant to the input is ranked above any irrelevant node, and all three nodes are relevant. The first node directly explains that the parts come from the first Terminator, destroyed in 1984, and the second node states that John throws the chip and the metal arm into the molten steel, answering what happens to them. The third node supports the origin of the parts with its statement that his work is based on a broken chip and a metal arm, though it is less direct about their fate. Because there are no irrelevant nodes to rank lower, the precision is perfect. Nicely done!"
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because every sentence in the expected output is fully supported by the node(s) in retrieval context: the origin of the parts from the first Terminator destroyed in 1984 is stated in the 1st and 3rd nodes, and the theft from Cyberdyne and John throwing the parts into molten steel are covered by the 1st and 2nd nodes. Great work, the retrieval context captures everything needed!"
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found, so the actual output aligns fully with the retrieval context. Great work keeping every claim grounded in the source material!"
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses the input's questions about where the chip and metal arm come from and what happens to them. Nicely done!"
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output has four facts: the chip and arm come from the first Terminator, it was destroyed in 1984, the heroes steal them from Cyberdyne, and John throws them into molten steel. The actual output contains all four, using different wording where needed (e.g., 'steel mill' for molten steel). It adds extra details, such as Dyson's work being based on them and the purpose of destroying them, but these do not contradict the expected output and should not be penalized."
+                }
+            },
+            "retrieved_chunks": [
+                "These parts come from the first Terminator, which was destroyed in 1984.\nSarah attacks Dyson in his home and wounds him, but she cannot kill him.\nJohn and the T-800 arrive and tell Dyson the truth about the future.\nThe T-800 cuts the skin off its own arm to prove that it is a machine.\nDyson is shocked and agrees to help them destroy his work.\nTogether they break into the Cyberdyne building at night.\nThey steal the chip and the metal arm, and they prepare explosives.\nThe police surround the building and shoot Dyson.\nThe dying Dyson holds the detonator until the police leave, and then the building explodes.\nThe T-800 fires at the police cars with a minigun, but it does not kill anyone.\nThe T-1000 follows the heroes with a police helicopter.\nAfter the helicopter crashes, it steals a truck full of liquid nitrogen.",
+                "The T-1000 follows the heroes with a police helicopter.\nAfter the helicopter crashes, it steals a truck full of liquid nitrogen.\nThe last fight takes place in a steel mill.\nThe liquid nitrogen freezes the T-1000, and the T-800 shatters it with one shot.\nThe heat of the steel mill melts the pieces, and the T-1000 becomes whole again.\nThe T-1000 damages the T-800 badly and then attacks Sarah.\nThe T-800 shoots a grenade into the T-1000, and it falls into the molten steel and is destroyed.\nJohn throws the chip and the metal arm into the molten steel too.\nThe T-800 says that one more chip must be destroyed, the one in its own head.\nIt cannot destroy itself, so Sarah lowers it into the molten steel while John cries.\nThe last thing we see of the T-800 is its hand, giving a thumbs up.",
+                "She thinks that the machine is the best father John ever had, because it will never leave him.\nThe real father of John is Kyle Reese, a soldier from the future who died in 1984.\nSarah falls asleep and dreams about a nuclear explosion that destroys a playground.\nAfter the dream, she carves the words \"No fate\" into a table with a knife.\nThe message means that people can change their own future.\nSarah decides to kill Miles Dyson, because his work will lead to Skynet.\nMiles Dyson works for a company called Cyberdyne Systems.\nHe is developing a new and revolutionary computer processor.\nHis work is based on a broken chip and a metal arm.\nThese parts come from the first Terminator, which was destroyed in 1984.\nSarah attacks Dyson in his home and wounds him, but she cannot kill him."
+            ]
+        },
+        "Which vehicles does the T-1000 use during the movie?": {
+            "expected_answer": "It uses a police car, a big truck, a police helicopter and a truck full of liquid nitrogen.",
+            "actual_answer": "The T-1000 uses a police car, a police helicopter, a big truck (which crashes and explodes in a drainage canal), and a truck full of liquid nitrogen that it steals after the helicopter crashes.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because all three nodes in the retrieval contexts are relevant to the input, and they are ranked in the ideal order: the first node notes the T-1000 uses a police car, the second node describes the big truck it follows John with, and the third node mentions a police helicopter. Since every relevant node sits at the top with no irrelevant nodes interleaved, precision is perfect. Great work by the retrieval system!"
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the single expected output sentence is fully supported across multiple nodes in retrieval context: node 1 mentions the police car, node 2 mentions the police helicopter and the truck full of liquid nitrogen, and node 3 mentions the big truck. Excellent work, every element is accounted for!"
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses the question about which vehicles the T-1000 uses in the movie. Great job staying fully on topic!"
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output lists four vehicles: a police car, a big truck, a police helicopter, and a truck full of liquid nitrogen. The actual output includes all four, using different wording where needed. It adds details (the truck crashing and exploding in a drainage canal, and the nitrogen truck being stolen after the helicopter crashes) that do not contradict the expected output and are therefore not penalized. No facts are missing or contradicted."
+                }
+            },
+            "retrieved_chunks": [
+                "Bullets only make holes in it, and the holes close after a few seconds.\nThe T-1000 kills a police officer after it arrives and takes his appearance.\nIt uses the police car and its computer to find the address of John.\nMost people trust the T-1000, because it looks like a policeman.\nAt the beginning of the movie, John is ten years old and lives in Los Angeles.\nHe lives with his foster parents, Todd and Janelle Voight.\nJohn does not get along with them and often gets into trouble with the police.\nHe uses a small computer to steal money from a cash machine.\nThen he spends the money on video games in a shopping mall.\nBoth Terminators find John in this shopping mall.\nThe T-800 hides its shotgun in a box of roses.\nIt protects John from the bullets of the T-1000 with its own body.",
+                "The T-1000 follows the heroes with a police helicopter.\nAfter the helicopter crashes, it steals a truck full of liquid nitrogen.\nThe last fight takes place in a steel mill.\nThe liquid nitrogen freezes the T-1000, and the T-800 shatters it with one shot.\nThe heat of the steel mill melts the pieces, and the T-1000 becomes whole again.\nThe T-1000 damages the T-800 badly and then attacks Sarah.\nThe T-800 shoots a grenade into the T-1000, and it falls into the molten steel and is destroyed.\nJohn throws the chip and the metal arm into the molten steel too.\nThe T-800 says that one more chip must be destroyed, the one in its own head.\nIt cannot destroy itself, so Sarah lowers it into the molten steel while John cries.\nThe last thing we see of the T-800 is its hand, giving a thumbs up.",
+                "The T-800 hides its shotgun in a box of roses.\nIt protects John from the bullets of the T-1000 with its own body.\nJohn escapes on his small motorbike, and the T-1000 follows him with a big truck.\nThe chase ends in a drainage canal, where the truck crashes and explodes.\nJohn wants to warn his foster parents, so he calls them from a public phone.\nThe T-1000 has already killed Janelle and answers the phone with her voice.\nThe T-800 asks about the dog with a wrong name, and the T-1000 does not notice the trick.\nThe real name of the dog is Max, but the T-800 calls it Wolfie.\nSarah Connor is locked up in the Pescadero State Hospital.\nShe was arrested when she tried to blow up a computer factory.\nThe doctors think she is insane, because she talks about machines from the future.\nSarah trains in her room every day to stay strong."
+            ]
+        },
+        "How does Sarah's opinion of the T-800 change?": {
+            "expected_answer": "At first she is terrified, because a Terminator with the same face tried to kill her in 1984. Later she thinks that it is the best father John ever had.",
+            "actual_answer": "Sarah first fears the T-800 because a Terminator with the same face tried to kill her in 1984. Later, in the desert, she watches it bond with John and thinks it is the best father John ever had, because it will never leave him.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because all three nodes in the retrieval contexts are relevant to Sarah's changing opinion of the T-800, and every relevant node is ranked above any irrelevant one. The first node in the retrieval contexts shows her initial terror, since 'She is afraid because a Terminator with the same face tried to kill her in 1984,' and the second and third nodes capture the later shift, noting 'She thinks that the machine is the best father John ever had, because it will never leave him.' Great work, the ranking is clean and fully precise!"
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because every sentence in the expected output is fully supported by the node(s) in retrieval context: sentence 1 (terror at the T-800 due to the 1984 attack) is covered by the 1st node, and sentence 2 (the machine as John's best father figure) is also covered by the 1st node and repeated in the 3rd node. Excellent work, the retrieval context captures the full expected output!"
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found, so every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses how Sarah's opinion of the T-800 changes. Great work staying fully on-topic!"
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output has two facts: Sarah is initially terrified because a Terminator with the same face tried to kill her in 1984, and later she thinks the T-800 is the best father John ever had. The actual output contains both facts, using different wording ('fears' for 'terrified'). It adds that the T-800 bonds with John in the desert and that it will never leave him, which are extra details that do not contradict the expected output and so should not lower the score. No contradictions were found."
+                }
+            },
+            "retrieved_chunks": [
+                "The doctors think she is insane, because she talks about machines from the future.\nSarah trains in her room every day to stay strong.\nShe escapes from her room by opening the lock with a paper clip.\nDuring the escape she sees the T-800 and is terrified.\nShe is afraid because a Terminator with the same face tried to kill her in 1984.\nJohn explains to her that this Terminator is here to help.\nThe T-1000 walks through the metal bars of a hospital door like water.\nSarah, John and the T-800 escape from the hospital in a car.\nThey drive to the desert, where Sarah has an old friend called Enrique.\nSarah has hidden many weapons under the ground there.\nIn the desert, Sarah watches how John and the T-800 become friends.\nShe thinks that the machine is the best father John ever had, because it will never leave him.",
+                "The T-800 hides its shotgun in a box of roses.\nIt protects John from the bullets of the T-1000 with its own body.\nJohn escapes on his small motorbike, and the T-1000 follows him with a big truck.\nThe chase ends in a drainage canal, where the truck crashes and explodes.\nJohn wants to warn his foster parents, so he calls them from a public phone.\nThe T-1000 has already killed Janelle and answers the phone with her voice.\nThe T-800 asks about the dog with a wrong name, and the T-1000 does not notice the trick.\nThe real name of the dog is Max, but the T-800 calls it Wolfie.\nSarah Connor is locked up in the Pescadero State Hospital.\nShe was arrested when she tried to blow up a computer factory.\nThe doctors think she is insane, because she talks about machines from the future.\nSarah trains in her room every day to stay strong.",
+                "She thinks that the machine is the best father John ever had, because it will never leave him.\nThe real father of John is Kyle Reese, a soldier from the future who died in 1984.\nSarah falls asleep and dreams about a nuclear explosion that destroys a playground.\nAfter the dream, she carves the words \"No fate\" into a table with a knife.\nThe message means that people can change their own future.\nSarah decides to kill Miles Dyson, because his work will lead to Skynet.\nMiles Dyson works for a company called Cyberdyne Systems.\nHe is developing a new and revolutionary computer processor.\nHis work is based on a broken chip and a metal arm.\nThese parts come from the first Terminator, which was destroyed in 1984.\nSarah attacks Dyson in his home and wounds him, but she cannot kill him."
+            ]
+        },
+        "How is the T-1000 destroyed?": {
+            "expected_answer": "The T-800 shoots a grenade into the T-1000, and it falls into the molten steel.",
+            "actual_answer": "The T-800 shoots a grenade into the T-1000, and it falls into the molten steel at the steel mill and is destroyed.",
+            "scores": {
+                "Contextual Precision": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the only relevant node in the retrieval contexts, ranked first, directly answers the question with 'The T-800 shoots a grenade into the T-1000, and it falls into the molten steel and is destroyed.' The irrelevant nodes in the retrieval contexts, ranked second and third, cover bullet resistance, disguises, power cells, and clothing without describing the T-1000's destruction, so they sit correctly below it."
+                },
+                "Contextual Recall": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because the expected output's single sentence is fully supported by the 1st node in retrieval context, which describes the T-800 shooting a grenade into the T-1000 and it falling into the molten steel. Great job!"
+                },
+                "Faithfulness": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because no contradictions were found, meaning the actual output aligns fully with the retrieval context. Great work keeping every claim grounded in the source material!"
+                },
+                "Answer Relevancy": {
+                    "score": 1.0,
+                    "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, and every part of the response directly addresses the question of how the T-1000 is destroyed. Great job staying fully on topic!"
+                },
+                "Correctness [GEval]": {
+                    "score": 1.0,
+                    "reason": "The expected output has two facts: the T-800 shoots a grenade into the T-1000, and it falls into the molten steel. The actual output contains both facts, using nearly identical wording. It adds that this happens at the steel mill and that the T-1000 is destroyed. These extra details do not contradict the expected output, so they should not lower the score."
+                }
+            },
+            "retrieved_chunks": [
+                "The T-1000 follows the heroes with a police helicopter.\nAfter the helicopter crashes, it steals a truck full of liquid nitrogen.\nThe last fight takes place in a steel mill.\nThe liquid nitrogen freezes the T-1000, and the T-800 shatters it with one shot.\nThe heat of the steel mill melts the pieces, and the T-1000 becomes whole again.\nThe T-1000 damages the T-800 badly and then attacks Sarah.\nThe T-800 shoots a grenade into the T-1000, and it falls into the molten steel and is destroyed.\nJohn throws the chip and the metal arm into the molten steel too.\nThe T-800 says that one more chip must be destroyed, the one in its own head.\nIt cannot destroy itself, so Sarah lowers it into the molten steel while John cries.\nThe last thing we see of the T-800 is its hand, giving a thumbs up.",
+                "Bullets only make holes in it, and the holes close after a few seconds.\nThe T-1000 kills a police officer after it arrives and takes his appearance.\nIt uses the police car and its computer to find the address of John.\nMost people trust the T-1000, because it looks like a policeman.\nAt the beginning of the movie, John is ten years old and lives in Los Angeles.\nHe lives with his foster parents, Todd and Janelle Voight.\nJohn does not get along with them and often gets into trouble with the police.\nHe uses a small computer to steal money from a cash machine.\nThen he spends the money on video games in a shopping mall.\nBoth Terminators find John in this shopping mall.\nThe T-800 hides its shotgun in a box of roses.\nIt protects John from the bullets of the T-1000 with its own body.",
+                "Its power cell can last for 120 years.\nThe T-800 arrives naked and walks into a biker bar.\nThere it takes the clothes, the boots and the motorcycle of a biker.\nIt also takes a pair of sunglasses from the owner of the bar.\nThe T-800 learns from the people around it.\nJohn teaches it to say \"Hasta la vista, baby\" and to give a thumbs up.\nJohn also makes it promise that it will not kill anyone.\nThe T-1000 is a more advanced machine than the T-800.\nIt is made of liquid metal, which is called mimetic polyalloy.\nThe T-1000 can copy any person that it touches.\nIt can also turn its arms into blades and stabbing weapons.\nIt cannot turn into a gun or a bomb, because these have moving parts and chemicals.\nBullets only make holes in it, and the holes close after a few seconds."
+            ]
+        }
+    }
+}

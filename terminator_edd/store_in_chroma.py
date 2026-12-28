@@ -6,9 +6,9 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 from pydantic import SecretStr
+from run_settings import EMBEDDING_MODEL_NAME
 
 DATABASE_FOLDER = "terminator_edd/chroma_db"
-EMBEDDING_MODEL_NAME = "google/gemini-embedding-2"
 
 
 def store_in_chroma(chunks: list[Document]) -> Chroma:

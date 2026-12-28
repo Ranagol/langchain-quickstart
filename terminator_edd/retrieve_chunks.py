@@ -2,9 +2,7 @@
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-
-# In books this is called "top k".
-CHUNKS_PER_QUESTION = 3
+from run_settings import CHUNKS_PER_QUESTION
 
 
 def retrieve_chunks(
