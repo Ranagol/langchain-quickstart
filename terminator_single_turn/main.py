@@ -1,12 +1,14 @@
 # A RAG about the movie Terminator 2, and an evaluation of its answers with DeepEval.
 #
-# Run it from the project folder with:  uv run --env-file .env terminator_deepeval/main.py
+# Run it from the project folder with:  uv run --env-file .env terminator_single_turn/main.py
 #
 # main() shows all 11 steps. To see the details of a step, open the file that its function comes from.
 
 from augment_prompt import augment_prompt
 from create_test_case import create_test_case, print_question_and_answer
-from evaluate_answers import evaluate_answers
+from deepeval import evaluate
+from deepeval.evaluate import DisplayConfig
+from evaluation_metrics import metrics
 from generate_answer import generate_answer
 from goldens import GOLDENS
 from langchain_core.tracers.langchain import wait_for_all_tracers
@@ -57,8 +59,14 @@ def main() -> None:
 
     # ---------- EVALUATE THE RAG ---------- I STOPPED HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    # 10. Score: a judge model scores every test case with four metrics
-    evaluate_answers(test_cases)
+    # 10. Score: a judge model scores every test case with four metrics.
+    # 6 test cases x 4 metrics = 24 scores. DeepEval prints them, with the reason for each score.
+    evaluate(
+        test_cases=test_cases,
+        metrics=metrics,
+        # By default, DeepEval hides the details of passed tests. We want to see them.
+        display_config=DisplayConfig(truncate_passing_cases=False),
+    )
 
     # 11. Check the money again, and show what this run cost
     money_after = get_money_left_after_run()

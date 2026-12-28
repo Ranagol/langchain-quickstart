@@ -18,8 +18,14 @@ RAG/chroma_db/
 # Chroma database, rebuilt by terminator_rag/main.py
 terminator_rag/chroma_db/
 
-# Chroma database, rebuilt by terminator_deepeval/main.py
-terminator_deepeval/chroma_db/
+# Chroma database, rebuilt by terminator_single_turn/main.py
+terminator_single_turn/chroma_db/
+
+# Chroma database, rebuilt by terminator_multi_turn/main.py
+terminator_multi_turn/chroma_db/
 
 # Local results of DeepEval runs
 .deepeval/
+
+# Chroma database, rebuilt by terminator_edd/main.py
+terminator_edd/chroma_db/

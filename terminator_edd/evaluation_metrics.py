@@ -1,8 +1,6 @@
-# The evaluation: a judge (another LLM call) scores every test case with four metrics.
+# The metrics of the evaluation: a judge (another LLM call) scores every test case with four metrics.
 # All scores go from 0 to 1. A score below the threshold means: test failed.
 
-from deepeval import evaluate
-from deepeval.evaluate import DisplayConfig
 from deepeval.metrics import (
     AnswerRelevancyMetric,
     ContextualPrecisionMetric,
@@ -10,7 +8,6 @@ from deepeval.metrics import (
     FaithfulnessMetric,
 )
 from deepeval.models import OpenRouterModel
-from deepeval.test_case import LLMTestCase
 
 JUDGE_MODEL_NAME = "anthropic/claude-haiku-5.5"
 PASSING_SCORE = 0.8
@@ -36,13 +33,3 @@ metrics = [
     # Does the answer talk about the question?
     AnswerRelevancyMetric(threshold=PASSING_SCORE, model=judge_model),
 ]
-
-
-def evaluate_answers(test_cases: list[LLMTestCase]) -> None:
-    # 6 test cases x 4 metrics = 24 scores. DeepEval prints them, with the reason for each score.
-    evaluate(
-        test_cases=test_cases,
-        metrics=metrics,
-        # By default, DeepEval hides the details of passed tests. We want to see them.
-        display_config=DisplayConfig(truncate_passing_cases=False),
-    )

@@ -3,7 +3,7 @@
 from langchain_community.document_loaders import TextLoader
 from langchain_core.documents import Document
 
-MOVIE_TEXT_PATH = "terminator_deepeval/terminator_2.txt"
+MOVIE_TEXT_PATH = "terminator_edd/terminator_2.txt"
 
 
 def load_movie_text() -> list[Document]:

@@ -7,7 +7,7 @@ from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 from pydantic import SecretStr
 
-DATABASE_FOLDER = "terminator_deepeval/chroma_db"
+DATABASE_FOLDER = "terminator_edd/chroma_db"
 EMBEDDING_MODEL_NAME = "google/gemini-embedding-2"
 
 
