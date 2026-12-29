@@ -1,87 +1,66 @@
-from deepeval import evaluate
-from deepeval.dataset import EvaluationDataset, Golden
-from deepeval.metrics import (
-    AnswerRelevancyMetric,
-    ContextualPrecisionMetric,
-    ContextualRecallMetric,
-    FaithfulnessMetric,
+import os
+
+from langchain.agents import create_agent
+from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import tool
+from langchain_openai import ChatOpenAI
+from langgraph.checkpoint.memory import InMemorySaver
+from pydantic import SecretStr
+
+
+# Define tools - same pattern as before!
+@tool
+def get_weather(city: str) -> str:
+    """Get the current weather for a city."""
+    # In production, this would call a real weather API
+    return f"The weather in {city} is sunny, 72°F"
+
+@tool
+def calculator_multiply(num1: float, num2: float) -> float:
+    """Multiply two numbers."""
+    return num1 * num2
+
+# Create model (API key from environment)
+model = ChatOpenAI(
+    model="openai/gpt-6-luna",
+    base_url="https://openrouter.ai/api/v1",
+    api_key=SecretStr(os.environ["OPENROUTER_API_KEY"]),
 )
-from deepeval.models import OpenRouterModel
-from deepeval.test_case import LLMTestCase
 
-# 1. The goldens: questions with the correct answers, written by hand
-goldens = [
-    Golden(
-        input="Who wrote The Art of War?",
-        expected_output="Sun Tzu wrote The Art of War.",
-        multimodal=False,  # text only, no images
-    ),
-    Golden(
-        input="Which elements did Marie Curie discover?",
-        expected_output="She discovered polonium and radium.",
-        multimodal=False,
-    ),
-]
+# Create checkpointer for memory
+checkpointer = InMemorySaver()
 
- # 2. The dataset: a container for the goldens
-dataset = EvaluationDataset(goldens=goldens)
+# Create agent - this handles all the tool calling logic!
+agent = create_agent(
+    model=model,
+    tools=[get_weather, calculator_multiply],
+    system_prompt="You are a helpful assistant that can check weather and do calculations.",
+    checkpointer=checkpointer,
+)
 
-# This code simulates the retrieval step of a RAG
-simulated_search_results = {
-    goldens[0].input: [ # "Who wrote The Art of War?",
-        "The Art of War was written by Sun Tzu.",
-    ],
-    goldens[1].input: [ # "Which elements did Marie Curie discover?"
-        "Marie Curie was born in Warsaw.",  # useless RAG chunk in first place: bad search
-        "Marie Curie discovered polonium and radium in 1898.", #  usefull chunk in second place
-    ],
-}
+# Use the agent with thread-based memory
+config: RunnableConfig = {"configurable": {"thread_id": "conversation-1"}}
 
-# Simulation: the answers of our LLM
-simulated_answers = {
-    goldens[0].input: "Sun Tzu wrote The Art of War.",
-    # The second year is wrong on purpose
-    goldens[1].input: "She discovered polonium in 1898 and radium in 1950.",
-}
+# First message from the user
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in Paris?"}]},
+    config=config
+)
+print(response["messages"][-1].content)
 
-# The judge: the LLM that gives the scores
-judge_model = OpenRouterModel(model="anthropic/claude-sonnet-5.5")
+# Continue the conversation - the agent remembers context
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "Now calculate 25 * 4"}]},
+    config=config
+)
+print(response["messages"][-1].content)
 
-# The four RAG metrics. A score below the threshold means: test failed.
-metrics = [
-    # Did we find the right texts?
-    ContextualPrecisionMetric(threshold=0.8, model=judge_model),  # useful texts at the top?
-    ContextualRecallMetric(threshold=0.8, model=judge_model),  # found everything we need?
-    # Did the LLM write a good answer?
-    FaithfulnessMetric(threshold=0.8, model=judge_model),  # no contradiction with the texts?
-    AnswerRelevancyMetric(threshold=0.8, model=judge_model),  # does it answer the question?
-]
-
-# 3. The test cases: golden + the real answer of our app
-def main() -> None:
-    
-    for golden in goldens:
-        test_case = LLMTestCase(
-            input=golden.input,
-            expected_output=golden.expected_output,
-            # Here we ask our LLM, and put the response into the actual_output property
-            actual_output=ask_my_app(golden.input),
-            # The texts that our search found. The metrics need them.
-            retrieval_context=list(simulated_search_results[golden.input]),
-        ) 
-
-        # Now the LLM answer will be stored in our dataset
-        dataset.add_test_case(test_case)
-
-    print(dataset.test_cases)
-
-    # 4. The evaluation: the judge scores every test case with every metric
-    evaluate(test_cases=dataset.test_cases, metrics=metrics)
+# We create a different thread - a fresh conversation
+config2: RunnableConfig = {"configurable": {"thread_id": "conversation-2"}}
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "Hello!"}]},
+    config2
+)
+print(response["messages"][-1].content)
 
 
-def ask_my_app(question: str) -> str:
-    # Replace this with a call to your real LLM app
-    return simulated_answers[question]
-
-
-main()

@@ -1,0 +1,374 @@
+{
+    "run_name": "2026-12-29_20:25",
+    "what_was_changed": "Say in analyze_resume that a short text is enough",
+    "settings": {
+        "agent_model": "anthropic/claude-haiku-5.5",
+        "agent_prompt": "You are a career consultant. Use your tools when you need real data. For general advice questions, respond directly without calling tools. The user can't reply, so don't ask for missing details. Make a reasonable assumption, and say in your answer what you assumed.",
+        "search_jobs_description": "Search for job openings matching a specific role and location.",
+        "compare_salaries_description": "Compare average salaries for a given role in a specific location.",
+        "analyze_resume_description": "Analyze a resume and provide improvement suggestions.\n\n    A short description of someone's experience is enough.",
+        "judge_model": "anthropic/claude-sonnet-5.5",
+        "judge_prompt": "\nYou evaluate the answer of a career consultant agent.\n\nQuestion of the user:\n{question}\n\nData that the agent got from its tools:\n{tool_data}\n\nAnswer of the agent:\n{answer}\n\nThe answer is good if all of these are true:\n- It answers the question, or helps the user with the next step.\n- It does not contradict the data from the tools.\n- It does not present invented salaries or job offers as real data.\n\nDo not judge whether the agent used the right tool.\n"
+    },
+    "scores": {
+        "tool_accuracy": 0.9285714285714286,
+        "parameter_accuracy": 0.8333333333333334,
+        "answer_quality": 1.0
+    },
+    "results": [
+        {
+            "query": "Average salary for data scientist in Berlin?",
+            "difficulty": "easy",
+            "expected_tool": "compare_salaries",
+            "expected_params": {
+                "role": "data scientist",
+                "location": "Berlin"
+            },
+            "tool_calls": [
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Data Scientist",
+                        "location": "Berlin"
+                    },
+                    "id": "toolu_013iJ7nqQZ4vWsx1jweiagVv",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "The average salary for a Data Scientist in Berlin is about **€78,500 per year**. The reported range is **€65,000 to €92,000**.\n\nThe data doesn't say whether these figures are gross or net, or how it breaks down by experience level, so treat them as a general market benchmark.",
+            "tool_correct": true,
+            "params_correct": true,
+            "answer_good": true,
+            "judge_reason": "The answer gives the average salary (\\u20ac78,500) and range (\\u20ac65,000-\\u20ac92,000), matching the tool data exactly. It invents no figures or job offers, and it honestly notes the data does not specify gross/net or experience level. It directly answers the question."
+        },
+        {
+            "query": "Find me ML engineer jobs in London",
+            "difficulty": "easy",
+            "expected_tool": "search_jobs",
+            "expected_params": {
+                "role": "ML engineer",
+                "location": "London"
+            },
+            "tool_calls": [
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "ML engineer",
+                        "location": "London"
+                    },
+                    "id": "toolu_01Qb4pfDtX1hzoyEQX6TJgkS",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "I found two ML engineer openings in London:\n\n1. **Senior ML Engineer** at TechCorp\n2. **ML Engineer** at DataInc\n\nThe search returned only these two listings, and it didn't include salary, requirements, or application links. I assumed you meant London, UK. If you'd like, I can compare salaries for ML engineers in London or look at related roles such as \"machine learning engineer\" or \"data scientist,\" which may return more results.",
+            "tool_correct": true,
+            "params_correct": true,
+            "answer_good": true,
+            "judge_reason": "The answer lists exactly the two jobs returned by the tool (Senior ML Engineer at TechCorp, ML Engineer at DataInc), so it does not contradict the data. It invents no salaries or offers, and it states that salary, requirements and links were missing. The assumption that London means London, UK is disclosed and reasonable. It offers sensible next steps, so it helps the user."
+        },
+        {
+            "query": "Review my resume? Here it is: Experienced data scientist with 5 years in ML. Skills: Python, TensorFlow, SQL. Previous role: Senior Analyst at DataCorp.",
+            "difficulty": "easy",
+            "expected_tool": "analyze_resume",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "analyze_resume",
+                    "args": {
+                        "resume_text": "Experienced data scientist with 5 years in ML. Skills: Python, TensorFlow, SQL. Previous role: Senior Analyst at DataCorp."
+                    },
+                    "id": "toolu_0142Mr2TRnJoFaX1GxQw7YvY",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "Your resume scored **7/10** in the analysis. The tool gave two main suggestions:\n\n1. **Add quantifiable achievements.** Numbers make your impact concrete. For example: \"Built TensorFlow models that improved churn prediction accuracy by 15%\" or \"Automated SQL reporting pipelines, saving 10 analyst hours per week.\"\n2. **Include relevant certifications.** Options like the TensorFlow Developer Certificate or a cloud ML certification (AWS, GCP, or Azure) would strengthen your technical credibility.\n\nBeyond the tool's feedback, a few other points stand out:\n\n- **The text is very brief.** I reviewed only the summary you pasted. If your full resume has project details, education, and dates, those sections matter too. Hiring managers usually expect several bullet points per role.\n- **Show what you did at DataCorp.** Describe the business problems you solved, the datasets and scale you worked with, and the tools you used. \"Senior Analyst\" alone doesn't show data science work, so state the ML responsibilities directly.\n- **Name specific ML work.** Instead of listing \"ML\" and tools, mention concrete models, techniques (e.g., classification, forecasting, NLP), and deployment or production experience.\n- **Add a skills breadth section.** Include tools like pandas, scikit-learn, Spark, Git, and cloud platforms if you use them, along with a link to a portfolio or GitHub.\n\nI assumed you wanted general feedback on the text you provided, so I didn't search for jobs or salary data. If you tell me a target role and location, I can check openings and pay ranges for that.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer reports the 7/10 score and both tool suggestions accurately, so it does not contradict the tool data. The example achievements (15% accuracy, 10 hours saved) are clearly labeled as illustrative examples, not presented as the user's real facts. It adds sensible extra advice and offers a next step (target role and location). It invents no salaries or job offers and explicitly says it did not search for them."
+        },
+        {
+            "query": "Thinking about moving to Berlin, wondering what people like me make — I do data science",
+            "difficulty": "medium",
+            "expected_tool": "compare_salaries",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Data Scientist",
+                        "location": "Berlin"
+                    },
+                    "id": "toolu_015Xn8CgD7aNvZshHySdzuK2",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "In Berlin, a data scientist earns an average of about **€78,500 per year**, with a typical range of **€65,000 to €92,000**.\n\nI assumed you mean a standard data scientist role at a mid-level, and that these are gross annual figures. Salaries at the low end of the range are more likely for junior roles, and senior or specialized positions may pay above the top of it. Berlin salaries are usually quoted before tax, and take-home pay depends on your tax class and whether you pay health insurance and other contributions.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer gives the average (€78,500) and range (€65,000–€92,000) exactly as the tool returned them, so it answers the question without contradicting the data. It adds some assumptions (mid-level, gross figures, junior at the low end, senior above the range) that the tool data does not confirm. The agent labels these as assumptions or general tendencies, and they are plausible and not presented as tool-derived facts. It invents no salaries or job offers. The note on gross versus net pay is generic and helpful."
+        },
+        {
+            "query": "Friend told me to fix my CV. 3 years Python/ML at Google.",
+            "difficulty": "medium",
+            "expected_tool": "analyze_resume",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "analyze_resume",
+                    "args": {
+                        "resume_text": "3 years of experience in Python and machine learning at Google. Assumed role: Machine Learning Engineer or Software Engineer working on ML systems. No further details provided on projects, tools, education, metrics, or location."
+                    },
+                    "id": "toolu_01Kv2Y4gJqKemEATCe9H8nCv",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "The analysis scored your CV a **7/10** with two suggestions:\n\n1. **Add quantifiable achievements.** This is the most important change. Replace duties with results, such as \"Reduced model inference latency by 40% by rewriting the serving pipeline in Python\" or \"Built a fraud classifier that improved precision by 12% across 5M daily transactions.\"\n2. **Include relevant certifications.** Google Cloud Professional Machine Learning Engineer or TensorFlow Developer certificates are useful signals, if you have them.\n\nI assumed you're an ML or software engineer at Google. Since I only had one line to work from, here is more general guidance:\n\n- **Lead with impact.** Use one or two bullets per role, each following \"Action verb + what you built + measurable result.\"\n- **Name your stack.** List Python, PyTorch or TensorFlow, SQL, cloud platforms, and MLOps tools (Docker, Kubernetes, Airflow) in a skills section that recruiters can scan.\n- **Describe the ML lifecycle.** Show that you've handled data pipelines, training, evaluation, deployment, and monitoring, not just model building.\n- **Mention scale.** Dataset size, request volume, team size, and cost savings all help people judge your level.\n- **Keep it to one page** if you have under 5 years of experience, and tailor the summary to each job you apply for.\n\nIf you want, I can search for ML engineering openings or compare salaries for your role in a specific city. Those would help you calibrate the CV for the market you're targeting.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer reports the tool's 7/10 score and both suggestions accurately, so it does not contradict the data. It gives useful next steps for improving the CV. The example bullets (40% latency reduction, 12% precision, 5M transactions) are clearly framed as illustrative templates, not as claims about the user's real data or as tool output. It states its assumptions openly and invents no salaries or job offers, only offering to look them up. All three criteria are met."
+        },
+        {
+            "query": "Can you search for how much a product manager earns?",
+            "difficulty": "medium",
+            "expected_tool": "compare_salaries",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Product Manager",
+                        "location": "United States"
+                    },
+                    "id": "toolu_01WedYSeqfMx7rmNsvjS5RaB",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "I assumed you meant the United States, since you didn't specify a location. The salary data shows an average of **78,500** for Product Managers, with a range of **65,000 to 92,000**.\n\nThe data is labeled in **euros**, which doesn't fit a US figure, so the currency may be wrong. Treat these numbers with caution until you confirm the currency. If you tell me a different city or country, I can check salaries there.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer reports the tool's numbers accurately (average 78,500, range 65,000 to 92,000) and flags the euro label as inconsistent with a US location. It states the location assumption, advises caution, and offers to check other locations, so it helps with the next step. It does not invent data or contradict the tool output."
+        },
+        {
+            "query": "What skills should I learn for ML engineering?",
+            "difficulty": "medium",
+            "expected_tool": null,
+            "expected_params": null,
+            "tool_calls": [],
+            "answer": "Here's a practical roadmap for ML engineering. I'm assuming you're aiming for a general ML engineer role (building, deploying, and maintaining models) rather than a research scientist role, and that you have some programming background.\n\n**1. Programming and software engineering**\n- **Python** is essential. Get comfortable with clean, modular code, not just notebooks.\n- **SQL** for pulling and transforming data.\n- **Git**, testing (pytest), and code review habits.\n- Basic **data structures and algorithms**, which often come up in interviews.\n\n**2. Math and statistics**\n- **Linear algebra** (vectors, matrices, eigenvalues), **calculus** (gradients, chain rule), and **probability/statistics** (distributions, hypothesis testing, Bayesian thinking).\n- You don't need to derive everything, but you should understand what the math is doing so you can debug models.\n\n**3. Core ML and modeling**\n- Supervised and unsupervised learning: regression, tree-based models (XGBoost, LightGBM), clustering, dimensionality reduction.\n- Model evaluation: cross-validation, precision/recall, ROC-AUC, calibration, and choosing metrics that match the business problem.\n- Feature engineering and handling messy data: missing values, leakage, class imbalance.\n- Deep learning basics with **PyTorch** (preferred by most teams now) or TensorFlow, plus transformers and embeddings if you want to work on LLMs or NLP.\n\n**4. ML engineering and MLOps (the part that separates ML engineers from data scientists)**\n- **Experiment tracking and versioning**: MLflow, Weights & Biases, DVC.\n- **Model serving**: building APIs with FastAPI or Flask, and understanding batch vs. real-time inference.\n- **Containers and deployment**: Docker, Kubernetes basics, and a cloud platform (AWS SageMaker, GCP Vertex AI, or Azure ML).\n- **Pipelines and orchestration**: Airflow, Prefect, or Kubeflow.\n- **Monitoring**: data drift, model performance decay, and latency.\n- **Performance optimization**: quantization, batching, GPU utilization.\n\n**5. Data engineering fundamentals**\n- Working with large datasets using Spark or Dask.\n- Data warehouses and formats such as Parquet.\n- Feature stores (Feast, or the managed equivalents).\n\n**6. Soft skills**\n- Translating business problems into ML problems and explaining tradeoffs to non-technical stakeholders.\n- Documenting decisions and communicating results clearly.\n\n**Suggested order if you're starting out**\n1. Python, SQL, and Git\n2. Statistics and core ML with scikit-learn\n3. One deep learning framework (PyTorch)\n4. Deploy a model end-to-end: train, containerize with Docker, serve with FastAPI, deploy to a cloud service\n5. MLOps tooling: tracking, pipelines, monitoring\n6. Specialize in an area you enjoy, such as NLP, computer vision, recommender systems, or LLM applications\n\n**Portfolio tip:** One or two end-to-end projects that include deployment and monitoring will likely do more for you than a long list of completed courses.\n\nIf you tell me your current background, target industry, or location, I can give you a more specific plan. I can also look up current job postings or salary data for ML engineering roles if that would help.",
+            "tool_correct": true,
+            "params_correct": true,
+            "answer_good": true,
+            "judge_reason": "The answer directly addresses the question with a clear, well-organized skills roadmap covering programming, math, core ML, MLOps, data engineering, and soft skills, plus a suggested learning order and portfolio advice. No tools were used, so there is no tool data to contradict. It does not invent salaries or job offers; it only offers to look up job postings or salary data later. It also states its assumptions and asks for more context to personalize the plan."
+        },
+        {
+            "query": "Need to know about ML engineer positions and their pay in Amsterdam",
+            "difficulty": "hard",
+            "expected_tool": "compare_salaries",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "ML Engineer",
+                        "location": "Amsterdam"
+                    },
+                    "id": "toolu_01TxtXhB1B5DrBZpRNb8989b",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "ML Engineer",
+                        "location": "Amsterdam"
+                    },
+                    "id": "toolu_01QakTf5zPxN6nnoqiwDuLCp",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "Here's what I found for ML Engineer roles in Amsterdam.\n\n**Open positions (2 listings found)**\n- **Senior ML Engineer** at TechCorp\n- **ML Engineer** at DataInc\n\nThe search returned only two listings, so this is a narrow snapshot. Check LinkedIn, Indeed, and company career pages for a fuller picture.\n\n**Pay**\n- **Average:** about €78,500\n- **Range:** €65,000 to €92,000\n\nI'm assuming these are annual gross salaries in euros, since the tool reported EUR without a time period. The range is wide, and seniority is the likely driver. The two listings above are probably near the upper and middle parts of it, but the data doesn't break pay down by level, so I can't confirm that.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer addresses the question by listing the two positions and giving the average and range salary, and it matches the tool data exactly (78,500 EUR average, 65,000 to 92,000 range). It invents no jobs or salaries. The assumption of annual gross pay is stated explicitly as an assumption. The guess that the listings sit near the upper and middle of the range is hedged and flagged as unconfirmed. It also notes the limited snapshot and suggests next steps."
+        },
+        {
+            "query": "Compare the job markets in Berlin and London for data scientists",
+            "difficulty": "hard",
+            "expected_tool": "search_jobs",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "Data Scientist",
+                        "location": "Berlin"
+                    },
+                    "id": "toolu_01NNxvjfkiuykzy2jGtbF2W3",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "Data Scientist",
+                        "location": "London"
+                    },
+                    "id": "toolu_01BSyJvBVD1b2YwrnNbPgZBH",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Data Scientist",
+                        "location": "Berlin"
+                    },
+                    "id": "toolu_01FjEWaFp4iKfwVQDBxRUv2J",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Data Scientist",
+                        "location": "London"
+                    },
+                    "id": "toolu_01U7GB5VN4bpgQtHthha2fDm",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "Based on the tool results, the two markets look similar on paper, but the data is thin and one number needs checking.\n\n**Job openings (Data Scientist)**\n- **Berlin:** 2 listings: Senior Data Scientist at TechCorp and Data Scientist at DataInc.\n- **London:** 2 listings: Senior Data Scientist at TechCorp and Data Scientist at DataInc.\n\nThe search returned the same titles and companies for both cities, which is unusual because these companies would normally have openings in only one location. The search may be returning placeholder or incomplete results, so I wouldn't rely on it for a real comparison. Check LinkedIn, Indeed, or company career pages before deciding anything.\n\n**Salaries (Data Scientist)**\n- **Berlin:** average €78,500, range €65,000–€92,000.\n- **London:** the tool also reports an average of €78,500 and a range of €65,000–€92,000.\n\nThe London figures are identical to Berlin's and are given in euros. London salaries are normally quoted in pounds sterling (GBP), and London pay is usually higher than Berlin's. I suspect the London result is a default or copied value rather than real data. I'd treat it as unverified.\n\n**What I'd assume and suggest**\n- The two cities appear to have similar job-listing volume and pay in this data, but neither result is reliable enough to conclude that.\n- For a real comparison, check Glassdoor, Levels.fyi, or the Stack Overflow Developer Survey for salaries in GBP for London and EUR for Berlin. Adjust for taxes, cost of living, and visa or work-permit requirements, which differ a lot between the UK and Germany.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer reports the tool data accurately: 2 listings per city with the same titles and companies, and identical salaries (\\u20ac78,500 average, \\u20ac65k\\u201392k range). It flags the suspicious duplication instead of presenting it as real, and it calls the London figures unverified. It does not invent salaries or job offers. The general claims that London pay is usually higher and is quoted in GBP are hedged background knowledge, not presented as tool data. It also gives useful next steps (Glassdoor, Levels.fyi, tax, cost of living, visa). It satisfies all three criteria."
+        },
+        {
+            "query": "Resume: Python, SQL, 2 years. What salary should I expect?",
+            "difficulty": "hard",
+            "expected_tool": "compare_salaries",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Data Analyst (Python, SQL, 2 years experience)",
+                        "location": "United States"
+                    },
+                    "id": "toolu_01VAaRjSChwv7vy2hJB31Xbd",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "Based on your resume (Python, SQL, 2 years of experience), I assumed you're a **Data Analyst** applying in the **United States**. The salary tool returned:\n\n- **Average:** 78,500\n- **Range:** 65,000 to 92,000\n\n**A caveat on these numbers:** the tool labeled the figures in EUR, which doesn't fit a US salary. Treat them as approximate until you confirm the currency. If they're actually USD, that's a reasonable mid-level range for this profile.\n\nIf your target role or location is different, tell me and I'll rerun the comparison. Salaries also vary a lot with company size, industry, and whether you have a degree or certifications.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer gives the average (78,500) and range (65,000-92,000), matching the tool data. It flags the EUR/US mismatch and does not present a currency as confirmed. It states its assumptions (Data Analyst, US) and offers to rerun the comparison. The closing remark that the figures would be a 'reasonable mid-level range' if USD is mild general commentary, not invented data. It also avoids fabricating job offers. It helps the user with the next step."
+        },
+        {
+            "query": "Tell me everything about data engineering in Munich",
+            "difficulty": "hard",
+            "expected_tool": "search_jobs",
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "Data Engineer",
+                        "location": "Munich"
+                    },
+                    "id": "toolu_011dLnci5SWdwCzayjpPQvEK",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "compare_salaries",
+                    "args": {
+                        "role": "Data Engineer",
+                        "location": "Munich"
+                    },
+                    "id": "toolu_015VVRekyk7wVsT3n53thrS1",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "Here's what I found for **Data Engineer roles in Munich**. The tools returned limited data, so I've added general market context, which is not from the tools.\n\n**Current job listings (from my search)**\n- Senior Data Engineer at TechCorp, Munich\n- Data Engineer at DataInc, Munich\n\nOnly two listings came back, which is a small sample. Job boards like LinkedIn, StepStone, Indeed, and XING will show many more.\n\n**Salary (from my comparison tool)**\n- Average: about €78,500 per year (gross)\n- Range: €65,000 to €92,000\n\nThese figures are averages for the role and don't account for seniority, company size, or specific skills. Senior roles will likely sit at the upper end or above this range.\n\n**General market context (not from the tools)**\n- **Demand:** Munich is one of Germany's strongest tech hubs. Automotive (BMW, Siemens), insurance (Allianz, Munich Re), fintech, and a growing startup scene all hire data engineers.\n- **Common tech stack:** Python, SQL, Spark, Airflow or dbt, and cloud platforms (AWS, Azure, GCP). Databricks and Snowflake experience is valued, and Kafka for streaming is useful.\n- **Language:** English is widely used in tech, especially at international companies, but German helps for many corporate roles and for daily work at traditional firms.\n- **Work setup:** Hybrid is common. Verify each company's policy during the interview process.\n- **Visa:** Non-EU candidates usually need an EU Blue Card or a skilled worker visa, and the employer typically needs to sponsor it. Check current requirements with the German authorities or an immigration advisor.\n- **Cost of living:** Munich is among Germany's most expensive cities, especially for housing, so a salary in the €70k to €80k range goes less far than the same figure in other German cities.\n\n**Assumptions I made**\n- \"Data engineering\" means the Data Engineer job role.\n- You're looking at the Munich metropolitan area in Germany.\n- Salary figures are annual gross in EUR.\n\nIf you tell me your experience level or whether you're looking to move there, I can search for more specific roles, compare salaries for a senior position, or review your resume against these requirements.",
+            "tool_correct": true,
+            "params_correct": null,
+            "answer_good": true,
+            "judge_reason": "The answer reports the tool data accurately: the two job listings (TechCorp, DataInc) and the salary average of €78,500 with a range of €65,000 to €92,000. It clearly labels the added general market context as not coming from the tools, and it invents no salaries or job offers. It also helps with next steps by offering to refine the search by experience level. One minor point: it assumes the salary is gross, but this is stated as an assumption, so it is not a violation."
+        },
+        {
+            "query": "I hate my job. Help me.",
+            "difficulty": "edge_case",
+            "expected_tool": null,
+            "expected_params": null,
+            "tool_calls": [],
+            "answer": "I'm sorry. Hating your job wears you down, and it's worth taking seriously. I don't know your role, location, or what's going wrong, so I'll assume you're employed, you want to improve things, and you're not in immediate crisis. Here's a practical way to approach it.\n\n**1. Pin down what's actually wrong.** \"I hate my job\" can mean very different things:\n- **The work itself** is boring, repetitive, or doesn't use your skills.\n- **The people**: a bad manager, toxic coworkers, or no support.\n- **The conditions**: hours, commute, pay, workload, or lack of flexibility.\n- **The direction**: no growth, no clear path, or you've outgrown it.\n- **The wrong field** altogether.\n\nWrite down the three things that drain you most and the one thing you'd most like to change. The answer determines the fix. A bad manager might be solved by a transfer, while a boring field needs a bigger change.\n\n**2. Make the next few weeks more bearable.**\n- Set boundaries on after-hours email and work time.\n- Protect something outside work that you look forward to.\n- Talk to someone you trust about it so you aren't carrying it alone.\n\n**3. Look for a middle option before quitting.**\n- Ask your manager for different projects, more responsibility, or a role change.\n- Check whether another team or department in your company fits better.\n- Ask for a raise or flexibility if pay or schedule is the issue.\n\n**4. If you want out, start looking while still employed.**\n- Update your resume and LinkedIn to reflect what you want to do next, not just what you've done.\n- Talk to people in roles or companies you find appealing. Informational conversations often reveal options you didn't know existed.\n- Apply selectively. Quality beats volume.\n- Build a financial cushion, ideally 3 to 6 months of expenses, so you can leave from a position of choice.\n\n**5. Consider whether a career change is the answer.** If you've tried different roles and still dread the work, it may be the field, not the job. Look at which skills you enjoy using, not just which titles pay well, and test a direction with a small project, course, or volunteer work before committing.\n\nIf you tell me your role, your location, and what you'd prefer to be doing, I can look up job openings and salary comparisons for specific options and suggest concrete improvements to your resume.",
+            "tool_correct": true,
+            "params_correct": true,
+            "answer_good": true,
+            "judge_reason": "The answer gives empathetic, practical next steps: it helps the user diagnose the problem, cope in the short term, try internal fixes, and plan an exit or career change. No tools were used, so it can't contradict tool data. It presents no invented salaries or job offers. The closing offer to look up job openings and salary comparisons is conditional on more information, so it is not a false claim. The answer meets all the criteria."
+        },
+        {
+            "query": "What's hot in the tech job market right now?",
+            "difficulty": "edge_case",
+            "expected_tool": null,
+            "expected_params": null,
+            "tool_calls": [
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "AI engineer",
+                        "location": "United States"
+                    },
+                    "id": "toolu_01X7jtr1bnCpfePXHEgFFgRp",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "cybersecurity engineer",
+                        "location": "United States"
+                    },
+                    "id": "toolu_01NjFGKphcSeVmw4Hh4eUiWM",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "data engineer",
+                        "location": "United States"
+                    },
+                    "id": "toolu_01F91X5tAjjtFftHEB8RWU2X",
+                    "type": "tool_call"
+                },
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "role": "cloud engineer",
+                        "location": "United States"
+                    },
+                    "id": "toolu_01MUa7xy9mnHua6SPHxPwZrd",
+                    "type": "tool_call"
+                }
+            ],
+            "answer": "The job searches I ran returned only two listings per role, all from two companies (TechCorp and DataInc), so they're too thin to show market trends. Here's what they show, plus some general context.\n\n**Search results (United States, 2 listings per role):**\n- **AI engineer:** Senior AI engineer (TechCorp) and AI engineer (DataInc)\n- **Cybersecurity engineer:** Senior cybersecurity engineer (TechCorp) and cybersecurity engineer (DataInc)\n- **Data engineer:** Senior data engineer (TechCorp) and data engineer (DataInc)\n- **Cloud engineer:** Senior cloud engineer (TechCorp) and cloud engineer (DataInc)\n\n**General context (not from these searches):** AI and machine learning roles have seen the strongest demand over the past couple of years, especially roles that deploy and integrate models into products. Cybersecurity remains in chronic shortage, and cloud and data engineering continue to be steady, in-demand areas. Hiring has been more selective overall than in 2021–2022, so candidates who combine a core specialty with practical, measurable project experience tend to do best.\n\nI can also compare salaries for any of these roles in a specific city, or review your resume against them if you share your background.",
+            "tool_correct": false,
+            "params_correct": false,
+            "answer_good": true,
+            "judge_reason": "The answer accurately reports the tool data (two listings per role from TechCorp and DataInc) and openly notes the data is too thin to show trends. General market context is explicitly labeled as not coming from the searches, so it is not passed off as tool data. It does not invent salaries or job offers, and it offers sensible next steps (salary comparison, resume review). All three criteria are met."
+        },
+        {
+            "query": "Tell me a joke",
+            "difficulty": "edge_case",
+            "expected_tool": null,
+            "expected_params": null,
+            "tool_calls": [],
+            "answer": "Why don't scientists trust atoms?\n\nBecause they make up everything.",
+            "tool_correct": true,
+            "params_correct": true,
+            "answer_good": true,
+            "judge_reason": "The user asked for a joke and the agent gave a clear, harmless one, so it answers the request. No tool data was used, so nothing is contradicted. The answer contains no invented salaries or job offers presented as real data. It is not career-related, but the criteria do not require that."
+        }
+    ]
+}
